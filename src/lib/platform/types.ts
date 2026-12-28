@@ -121,9 +121,14 @@ export interface AppWindow {
   minimize(): Promise<void>;
   /** Maximize, or restore when already maximized. */
   toggleMaximize(): Promise<WindowState>;
-  close(): Promise<void>;
+  /** Close the window; `force` skips the unsaved-changes prompt. */
+  close(force?: boolean): Promise<void>;
   getState(): Promise<WindowState>;
   onStateChange(listener: (state: WindowState) => void): () => void;
+  /** Fires when a close is requested while the unsaved-changes guard is armed. */
+  onCloseRequest(listener: () => void): () => void;
+  /** Arm the unsaved-changes guard once the close-request listener is in place. */
+  markCloseGuardReady(): Promise<void>;
 }
 
 export interface NativeFiles {

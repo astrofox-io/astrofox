@@ -36,6 +36,10 @@ const DEV_SERVER_URL =
 
 /** @type {BrowserWindow | null} */
 let mainWindow = null;
+/** Set once the renderer can prompt about unsaved changes; until then closes go through. */
+let closeGuardReady = false;
+/** Set when the renderer confirms a close after that prompt. */
+let closeConfirmed = false;
 let mcpController = null;
 /** The ffmpeg processes of running exports (electron/ffmpeg.ts). */
 let ffmpegJobs = null;
@@ -140,8 +144,14 @@ function registerIpc() {
       }
       return getWindowState();
     },
-    'window:close': () => {
+    'window:close': force => {
+      if (force === true) {
+        closeConfirmed = true;
+      }
       mainWindow?.close();
+    },
+    'window:close-guard-ready': () => {
+      closeGuardReady = true;
     },
     'window:get-state': () => getWindowState(),
     'desktop:get-environment': () => getDesktopEnvironment(),
@@ -547,9 +557,20 @@ ${validatedURL}`,
   mainWindow.on('minimize', sendWindowState);
   mainWindow.on('restore', sendWindowState);
 
-  mainWindow.on('closed', () => {
+  // Closing with unsaved changes asks the renderer to prompt first; it
+// confirms through 'window:close' with force once the person decides.
+mainWindow.on('close', event => {
+    if (closeGuardReady && !closeConfirmed) {
+      event.preventDefault();
+      emit(mainWindow, 'window:close-requested');
+    }
+});
+
+mainWindow.on('closed', () => {
     mainWindow = null;
-  });
+    closeGuardReady = false;
+    closeConfirmed = false;
+});
 
   const loading = isDev
     ? mainWindow.loadURL(DEV_SERVER_URL)

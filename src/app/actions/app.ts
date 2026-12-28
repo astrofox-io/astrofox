@@ -5,6 +5,7 @@ import { saveVideo } from '@/app/actions/export';
 import { showModal } from '@/app/actions/modals';
 import {
   checkUnsavedChanges,
+  hasUnsavedChanges,
   newProject,
   openProjectFile,
   saveProject,
@@ -527,6 +528,25 @@ function watchDesktopUpdates() {
   });
 }
 
+/** Prompt to save or discard unsaved changes instead of losing them on close. */
+function guardUnsavedChangesOnClose() {
+  const appWindow = platform.window;
+
+  if (appWindow) {
+    appWindow.onCloseRequest(() => {
+      checkUnsavedChanges(() => appWindow.close(true));
+    });
+    void appWindow.markCloseGuardReady();
+    return;
+  }
+
+  window.addEventListener('beforeunload', event => {
+    if (hasUnsavedChanges()) {
+      event.preventDefault();
+    }
+  });
+}
+
 export async function initApp() {
   if (appInitialized) {
     return;
@@ -545,6 +565,7 @@ export async function initApp() {
 
     initTransport();
     connectHistory();
+    guardUnsavedChangesOnClose();
     renderer.start();
     appInitialized = true;
     watchDesktopUpdates();

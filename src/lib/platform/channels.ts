@@ -57,9 +57,11 @@ export const CHANNELS = {
   // Window chrome.
   'window:minimize': invoke(),
   'window:maximize': invoke<never, WindowState>(),
-  'window:close': invoke(),
+  'window:close': invoke<boolean>(),
+  'window:close-guard-ready': invoke(),
   'window:get-state': invoke<never, WindowState>(),
   'window-state-changed': event<WindowState>(),
+  'window:close-requested': event(),
 
   // Native dialogs and files by absolute path.
   'dialog:show-save': invoke<
