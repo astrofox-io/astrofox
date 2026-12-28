@@ -60,9 +60,13 @@ export function newProject() {
   project.create();
 }
 
+export function hasUnsavedChanges() {
+  return project.isModified();
+}
+
 /** Run `action` now, or after the person saves or discards unsaved changes. */
 export function checkUnsavedChanges(action: () => unknown) {
-  if (project.isModified()) {
+  if (hasUnsavedChanges()) {
     showModal('UnsavedChangesDialog', { showCloseButton: false }, { onContinue: action });
   } else {
     action();

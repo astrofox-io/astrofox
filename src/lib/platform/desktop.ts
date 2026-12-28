@@ -194,9 +194,11 @@ export function createDesktopPlatform(
     window: {
       minimize: () => bridge.invoke('window:minimize'),
       toggleMaximize: () => bridge.invoke('window:maximize'),
-      close: () => bridge.invoke('window:close'),
+      close: force => bridge.invoke('window:close', force ?? false),
       getState: () => bridge.invoke('window:get-state'),
       onStateChange: listener => bridge.on('window-state-changed', listener),
+      onCloseRequest: listener => bridge.on('window:close-requested', listener),
+      markCloseGuardReady: () => bridge.invoke('window:close-guard-ready'),
     },
     files,
     encoder,
