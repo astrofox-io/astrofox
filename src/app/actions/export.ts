@@ -446,9 +446,9 @@ export async function exportVideo({
 
     if (job.plan.mode === 'offline') {
       await platform.files?.reveal(savedPath).catch(() => {});
-    } else {
-      showTransientStatus(t('status.video-saved', { name: savedPath.split(/[\\/]/).pop() }));
     }
+
+    showTransientStatus(t('status.video-saved', { name: savedPath.split(/[\\/]/).pop() }));
 
     return true;
   } catch (error) {
