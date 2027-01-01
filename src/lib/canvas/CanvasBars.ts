@@ -53,7 +53,7 @@ export default class CanvasBars extends Entity {
   render(data: Float32Array | number[]) {
     const bars = data.length;
     const { canvas, context } = this;
-    const { height, width, color, shadowHeight, shadowColor, minHeight } = this
+    const { height, width, color, shadowHeight, shadowColor, minHeight, cornerRadius } = this
       .properties as Record<string, unknown>;
     let { barWidth, barSpacing } = this.properties as Record<string, number>;
 
