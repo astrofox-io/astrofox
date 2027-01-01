@@ -24,6 +24,7 @@ export default class RadialSpectrumDisplay extends Display {
       barWidth: 4,
       mirror: true,
       shadowLength: 0.5,
+      cornerRadius: 0,
       color: ['#FFFFFF', '#FFFFFF'],
       shadowColor: ['#333333', '#000000'],
       x: 0,
@@ -126,6 +127,15 @@ export default class RadialSpectrumDisplay extends Display {
       shadowColor: {
         label: 'Shadow Color',
         type: 'colorrange',
+      },
+      cornerRadius: {
+        group: 'Appearance',
+        label: 'Corner Radius',
+        type: 'number',
+        min: 0,
+        max: 50,
+        step: 1,
+        withRange: true,
       },
       rotation: {
         group: 'Appearance',

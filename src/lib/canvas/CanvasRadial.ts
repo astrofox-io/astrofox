@@ -1,3 +1,4 @@
+import { drawBar } from '@/lib/canvas/CanvasBars';
 import Entity from '@/lib/core/Entity';
 import type { CanvasContext, CanvasElement } from '@/lib/types';
 import { resetCanvas } from '@/lib/utils/canvas';
@@ -16,6 +17,7 @@ export default class CanvasRadial extends Entity {
     color: '#FFFFFF',
     shadowColor: '#333333',
     shadowLength: 0.5,
+    cornerRadius: 0,
   };
 
   constructor(properties: Record<string, unknown>, canvas: CanvasElement) {
@@ -27,8 +29,17 @@ export default class CanvasRadial extends Entity {
 
   render(data: Float32Array | number[]) {
     const { canvas, context } = this;
-    const { radius, innerRadius, barCount, barWidth, mirror, color, shadowColor, shadowLength } =
-      this.properties as Record<string, unknown>;
+    const {
+      radius,
+      innerRadius,
+      barCount,
+      barWidth,
+      mirror,
+      color,
+      shadowColor,
+      shadowLength,
+      cornerRadius,
+    } = this.properties as Record<string, unknown>;
 
     const r = radius as number;
     const ir = innerRadius as number;
@@ -105,7 +116,7 @@ export default class CanvasRadial extends Entity {
       ctx.save();
       ctx.translate(x1, y1);
       ctx.rotate(midAngle + Math.PI / 2);
-      ctx.fillRect(-halfWidth, 0, halfWidth * 2, -barHeight);
+      drawBar(ctx, -halfWidth, 0, halfWidth * 2, -barHeight, cornerRadius as number);
       ctx.restore();
     }
 
@@ -144,7 +155,7 @@ export default class CanvasRadial extends Entity {
         ctx.save();
         ctx.translate(x1, y1);
         ctx.rotate(midAngle + Math.PI / 2);
-        ctx.fillRect(-halfWidth, 0, halfWidth * 2, barHeight);
+        drawBar(ctx, -halfWidth, 0, halfWidth * 2, barHeight, cornerRadius as number);
         ctx.restore();
       }
     }

@@ -3,6 +3,30 @@ import type { CanvasContext, CanvasElement } from '@/lib/types';
 import { resetCanvas, setColor } from '@/lib/utils/canvas';
 import { clamp } from '@/lib/utils/math';
 
+// A bar with rounded corners. Radius 0 (the default) is the plain rectangle
+// existing projects expect; the radius is clamped so a short or narrow bar
+// never asks roundRect for more curve than it has room for.
+export function drawBar(
+  context: CanvasContext,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  cornerRadius: number,
+) {
+  const radius = Math.max(
+    0,
+    Math.min(cornerRadius || 0, Math.abs(width) / 2, Math.abs(height) / 2),
+  );
+  if (radius === 0 || typeof context.roundRect !== 'function') {
+    context.fillRect(x, y, width, height);
+    return;
+  }
+  context.beginPath();
+  context.roundRect(x, y, width, height, radius);
+  context.fill();
+}
+
 export default class CanvasBars extends Entity {
   canvas: CanvasElement;
   context: CanvasContext;
@@ -13,6 +37,7 @@ export default class CanvasBars extends Entity {
     minHeight: 0,
     barWidth: -1,
     barSpacing: -1,
+    cornerRadius: 0,
     shadowHeight: 100,
     color: '#FFFFFF',
     shadowColor: '#CCCCCC',
@@ -65,7 +90,7 @@ export default class CanvasBars extends Entity {
         const val = clamp(data[index] * (height as number), minHeight as number, height as number);
         last = index;
 
-        context.fillRect(x, height as number, barWidth, -val);
+        drawBar(context, x, height as number, barWidth, -val, cornerRadius as number);
       }
     }
 
@@ -87,7 +112,7 @@ export default class CanvasBars extends Entity {
           const val = data[index] * (shadowHeight as number);
           last = index;
 
-          context.fillRect(x, height as number, barWidth, val);
+          drawBar(context, x, height as number, barWidth, val, cornerRadius as number);
         }
       }
     }
