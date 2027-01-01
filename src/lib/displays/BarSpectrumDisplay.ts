@@ -26,6 +26,7 @@ export default class BarSpectrumDisplay extends Display {
       barSpacing: -1,
       barWidthAutoSize: 1,
       barSpacingAutoSize: 1,
+      cornerRadius: 0,
       shadowHeight: 100,
       color: ['#FFFFFF', '#FFFFFF'],
       shadowColor: ['#333333', '#000000'],
@@ -130,6 +131,15 @@ export default class BarSpectrumDisplay extends Display {
       shadowColor: {
         label: 'Shadow Color',
         type: 'colorrange',
+      },
+      cornerRadius: {
+        group: 'Appearance',
+        label: 'Corner Radius',
+        type: 'number',
+        min: 0,
+        max: 50,
+        step: 1,
+        withRange: true,
       },
       rotation: {
         group: 'Appearance',
