@@ -24,3 +24,20 @@ export function getPlayAudioOnLoad(): boolean {
 export function setPlayAudioOnLoad(enabled: boolean) {
   setBoolean(PLAY_AUDIO_ON_LOAD_STORAGE_KEY, enabled);
 }
+
+const SHOW_TOOLTIPS_STORAGE_KEY = 'astrofox.show-tooltips';
+
+/** Fired on window when the tooltip preference changes, so mounted tooltips update live. */
+export const SHOW_TOOLTIPS_CHANGED_EVENT = 'astrofox:show-tooltips-changed';
+
+/** Whether hover tooltips should be shown. Defaults to true. */
+export function getShowTooltips(): boolean {
+  return getBoolean(SHOW_TOOLTIPS_STORAGE_KEY, true);
+}
+
+export function setShowTooltips(enabled: boolean) {
+  setBoolean(SHOW_TOOLTIPS_STORAGE_KEY, enabled);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(SHOW_TOOLTIPS_CHANGED_EVENT));
+  }
+}
