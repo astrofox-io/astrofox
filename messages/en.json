@@ -50,6 +50,7 @@
     "language": "Language",
     "general": "General",
     "play-audio-on-load": "Play audio on load",
+    "show-tooltips": "Show tooltips",
     "automatic-updates": "Automatic updates",
     "updates": "Updates",
     "mcp": {
