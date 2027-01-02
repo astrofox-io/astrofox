@@ -5,8 +5,10 @@ import useDesktopUpdaterStatus from '@/app/hooks/useDesktopUpdaterStatus';
 import {
   getAutomaticUpdates,
   getPlayAudioOnLoad,
+  getShowTooltips,
   setAutomaticUpdates,
   setPlayAudioOnLoad,
+  setShowTooltips,
 } from '@/app/preferences';
 import McpSettings from '@/components/McpSettings';
 import Setting from '@/components/Setting';
@@ -26,6 +28,7 @@ export default function AppSettings() {
     getAutomaticUpdates(),
   );
   const [playAudioOnLoad, setPlayAudioOnLoadState] = useState<boolean>(() => getPlayAudioOnLoad());
+  const [showTooltips, setShowTooltipsState] = useState<boolean>(() => getShowTooltips());
 
   useEffect(() => {
     const onChanged = (lng: string) => {
@@ -50,6 +53,11 @@ export default function AppSettings() {
       const enabled = Boolean(props.playAudioOnLoad);
       setPlayAudioOnLoad(enabled);
       setPlayAudioOnLoadState(enabled);
+    }
+    if (props.showTooltips !== undefined) {
+      const enabled = Boolean(props.showTooltips);
+      setShowTooltips(enabled);
+      setShowTooltipsState(enabled);
     }
 
     const code = props.language as string | undefined;
@@ -82,6 +90,12 @@ export default function AppSettings() {
             type="toggle"
             name="playAudioOnLoad"
             value={playAudioOnLoad}
+          />
+          <Setting
+            label={t('show-tooltips')}
+            type="toggle"
+            name="showTooltips"
+            value={showTooltips}
           />
         </Settings>
         {desktop && (
