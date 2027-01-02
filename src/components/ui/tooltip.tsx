@@ -3,6 +3,8 @@
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 
 import { cn } from '@/lib/utils';
+import { useEffect, useState } from 'react';
+import { getShowTooltips, SHOW_TOOLTIPS_CHANGED_EVENT } from '@/app/preferences';
 
 function TooltipProvider({ delay = 0, ...props }: TooltipPrimitive.Provider.Props) {
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} {...props} />;
@@ -26,6 +28,16 @@ function TooltipContent({
   ...props
 }: TooltipPrimitive.Popup.Props &
   Pick<TooltipPrimitive.Positioner.Props, 'align' | 'alignOffset' | 'side' | 'sideOffset'>) {
+  const [showTooltips, setShowTooltipsState] = useState<boolean>(() => getShowTooltips());
+
+  useEffect(() => {
+    const onChanged = () => setShowTooltipsState(getShowTooltips());
+    window.addEventListener(SHOW_TOOLTIPS_CHANGED_EVENT, onChanged);
+    return () => window.removeEventListener(SHOW_TOOLTIPS_CHANGED_EVENT, onChanged);
+  }, []);
+
+  if (!showTooltips) return null;
+
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Positioner
